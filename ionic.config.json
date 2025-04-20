@@ -1,0 +1,7 @@
+{
+  "name": "WeRecycle",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}
