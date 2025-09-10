@@ -1,0 +1,43 @@
+<ion-content class="container">
+    <ion-header>
+        <ion-toolbar>
+            <ion-title>Login</ion-title>
+        </ion-toolbar>
+    </ion-header>
+
+    <div>
+        <form [formGroup]="loginForm" (ngSbmit)="login()" class="transparent-form">
+            <ion-item>
+                <ion-label position="floating">Username</ion-label>
+                <ion-input formControlName="username"></ion-input>
+            </ion-item>
+            <ion-item *ngIf="loginForm.get('username')?.invalid && loginForm.get('username')?.touched">
+                <ion-text color="danger">username is required.</ion-text>
+            </ion-item>
+
+            <ion-item>
+                <ion-label position="floating">password</ion-label>
+                <ion-input type="password" formControlName="password"></ion-input>
+            </ion-item>
+            <ion-item *ngIf="loginForm.get('password')?.invalid && loginForm.get('password')?.touched">
+                <ion-text color="danger">password is required & should have 6 characters or more.</ion-text>
+            </ion-item>
+            <ion-item>
+                <ion-label>User Type</ion-label>
+                <ion-select formControlName="usertype" interface="action-sheet">
+                    <ion-select-option *ngFor="let option of options" [value]="option.value">
+                        {{ option.label }}
+                    </ion-select-option>
+                </ion-select>
+            </ion-item>
+            <ion-item *ngIf="loginForm.get('usertype')?.touched && loginForm.get('usertype')?.errors">
+                <ion-text color="danger">Please select a user type.</ion-text>
+            </ion-item>
+            <div>
+                <ion-button expand="full" color="success" type="submit" [disabled]="loginForm.invalid" (click)="login()">Login</ion-button>
+                <ion-button expand="full" (click)="goBack()">Cancel</ion-button>
+            </div>
+        </form>
+    </div>
+
+</ion-content>

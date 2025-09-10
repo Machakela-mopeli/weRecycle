@@ -1,0 +1,39 @@
+.ion_content {
+    display: flexbox;
+    flex-direction: column;
+    padding: auto;
+    background: url('/assets/background.png');
+    background-size: cover;
+    background-position: fixed;
+    background-repeat: no-repeat;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+.form {
+    background-color: transparent;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+ion-input {
+    border-style: solid;
+    border-radius: 5px;
+    padding: 1%;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 13px;
+}
+
+ion-label {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 13px;
+    padding: 1%;
+    margin: 1%;
+}
+
+ion-button {
+    margin: 4px;
+    text-decoration: black;
+}

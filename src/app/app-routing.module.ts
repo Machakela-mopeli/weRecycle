@@ -11,6 +11,26 @@ const routes: Routes = [
     redirectTo: 'home',
     pathMatch: 'full'
   },
+  {
+    path: 'after-splash',
+    loadChildren: () => import('./Pages/after-splash/after-splash.module').then( m => m.AfterSplashPageModule)
+  },
+  {
+    path: 'dashboard',
+    loadChildren: () => import('./Pages/dashboard/dashboard.module').then( m => m.DashboardPageModule)
+  },
+  {
+    path: 'login',
+    loadChildren: () => import('./Pages/login/login.module').then( m => m.LoginPageModule)
+  },
+  {
+    path: 'registration',
+    loadChildren: () => import('./Pages/registration/registration.module').then( m => m.RegistrationPageModule)
+  },
+  {
+    path: 'recycler-dashboard',
+    loadChildren: () => import('./Pages/recycler-dashboard/recycler-dashboard.module').then( m => m.RecyclerDashboardPageModule)
+  },
 ];
 
 @NgModule({

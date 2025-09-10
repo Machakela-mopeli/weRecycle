@@ -1,0 +1,188 @@
+.container {
+    background: url('/assets/background.png');
+    background-position: fixed;
+    background-size: cover;
+    background-repeat: no-repeat;
+    display: flexbox;
+    flex-direction: column;
+    padding: 10px;
+    height: 100%;
+    width: 100%;
+    
+    
+}
+.welcomefield{
+margin-top: 10%;
+margin-left: 5px;
+padding: 5%;
+text-align: start;
+    width: 96%;
+    height: 10%;
+    background: rgba(175, 103, 243, 0.871);
+    ion-label{
+        font-size: 20px;
+        color: white;
+        font-weight: bold;
+    }
+}
+
+.firstbatch{
+        padding: 12px;
+        display: flex;
+        text-align: center;
+        margin-top: 10%;
+
+   .buttonOne{ 
+    display: flex;
+    --pading-start:35px;
+    --padding-end:35px;
+   
+     ion-icon{
+        margin-left: 60px;
+        margin-right: 140px;
+        margin-bottom: 50px;
+        margin-top: 10px;
+        height: 30px;
+        width: 30px;
+       }
+
+      ion-label{
+        margin-left: -195px;
+        margin-right: 25px;
+        margin-top: 15%;
+      }
+       } 
+       
+  .buttonTwo{
+    display: flex;
+    --pading-start:30px;
+    --padding-end:30px;
+   
+   
+     ion-icon{
+        margin-right: 100px;
+        margin-left:50px;
+        margin-bottom: 50px;
+        height: 30px;
+        width: 30px;
+       }
+      ion-label{
+        margin-left: -150px;
+        margin-right: 10px;
+        margin-top: 15%;
+      }
+      }
+    }
+    .secondbatchdiv{
+      display: flex;
+      margin-right: 20px;
+      margin-top: 5%;
+
+    .secondbatch{
+      --padding-start:155px;
+      --padding-end:133px;
+      margin-left: 13px;
+        
+       
+       ion-icon{
+        margin-right: 15%;
+        margin-bottom: 50px;
+        height: 40px;
+        width: 40px;
+       }
+      ion-label{
+        margin-left: -60px;
+        margin-top: 15%;
+      }
+    }
+    
+    
+    }
+    .icon {
+        font-size: 64px;
+        color: white;
+    }
+    
+    .initialdisplay {
+        margin: 40px auto;
+        ion-button {
+            width: 400px;
+            color: blue;
+        }
+    }
+    
+    .buttomtool {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+        background: white;
+        border-top: 1px solid blue;
+        text-align: center;
+        z-index: 1000;
+        margin-top: 4px;
+
+        ion-button {
+            --padding: 3px;
+            margin-left: 35px;
+          
+            color: blue;
+        }
+    }
+    
+    .modaltitle {
+        text-indent: 8px;
+        text-align: center;
+        align-items: center;
+        align-content: center;
+    }
+    .profile {
+      display: flex;
+      background: url('/assets/Login.png');
+      background-repeat: no-repeat;
+      background-size: cover;
+      height: 100%;
+      justify-content: center;
+      align-items: center;
+      margin-top:auto;
+  }
+  
+  .transparentform {
+      background-color: transparent;
+      padding: 10px;
+      border-color: violet;
+      border-style: solid;
+      border-radius: 15px;
+      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+      margin-top: 110%;
+      width: 100%;
+     
+     
+      ion-input{
+        width: 100%;
+        background: rgb(31, 30, 30);
+      }
+      ion-label{
+        width: 100%;
+        background: transparent;
+        font-size: 20px;
+        color: white;
+        text-transform: capitalize;
+        font-weight: bold;
+      }
+  }
+
+  .transparentform2 {
+    background-color: transparent;
+    padding: 10px;
+    border-color: violet;
+    border-style: solid;
+    border-radius: 15px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 1%;
+    width: 100%;
+  }
+  ion-footer{
+    margin-top: 50px; 
+  }
+ 

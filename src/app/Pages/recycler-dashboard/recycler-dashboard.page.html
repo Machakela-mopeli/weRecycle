@@ -1,0 +1,375 @@
+
+<ion-content >
+  <div class="container">
+
+ 
+<div class="welcomefield">
+    <ion-label>WELCOME TO WeRecycle </ion-label><br>
+      <ion-text> Dear : {{username}} </ion-text>
+</div>
+     <div class="firstbatch">
+          <ion-button class="buttonOne" (click)="openModal('events')">
+            <ion-icon name="calendar" ></ion-icon>
+            <ion-label>Events</ion-label>
+          </ion-button>
+        
+        <ion-button class="buttonTwo" (click)="openModal('guidelines')">
+          <ion-icon name="book"></ion-icon>
+          <ion-label>Guidelines</ion-label>
+          
+        </ion-button>
+     </div>
+<div class="secondbatchdiv">
+  <ion-button class="secondbatch" (click)="openModal('FeedBack')">
+      <ion-icon name="chatbox"></ion-icon>
+      <ion-label> Feedback </ion-label>
+    </ion-button>
+  </div>
+
+  <div class="firstbatch">
+    <ion-button class="buttonOne" (click)="openModal('recyclingCenter')">
+      <ion-icon name="pencil" ></ion-icon>
+      <ion-label>Centers</ion-label>
+    </ion-button>
+  
+  <ion-button class="buttonTwo" (click)="openModal('recyclingrequests')">
+    <ion-icon name="business"></ion-icon>
+    <ion-label> Requests</ion-label>
+    
+  </ion-button>
+</div>
+<div class="secondbatchdiv">
+  <ion-button class="secondbatch" (click)="openModal('sustainabilitytips')">
+      <ion-icon name="clipboard"></ion-icon>
+      <ion-label> Tidyness</ion-label>
+    </ion-button>
+  </div>
+  <div class="secondbatchdiv">
+  <ion-button class="secondbatch" (click)="openModal('frequentLocations')">
+    <ion-icon name="location"></ion-icon>
+    <ion-label>Frequent Locations</ion-label>
+  </ion-button>
+ </div>
+
+  <!-- ion modal for displaying content on top of the current page  FIRST PART-->
+  <ion-modal [isOpen]="isModalOpen" (didDismiss)="closeModal()" class="container">
+    <ng-template>
+        <ion-header>
+            <ion-toolbar>
+                <ion-title class="modaltitle"> {{ modalTitle }} </ion-title>
+                <ion-buttons>
+                    <ion-button (click)="closeModal()">Close</ion-button>
+                </ion-buttons>
+            </ion-toolbar>
+        </ion-header>
+        <ion-content>
+            <ng-container [ngSwitch]="currentFunction">
+                <div *ngSwitchCase="'recyclingCenter'">
+
+                  <ion-card>
+                    <ion-card-header>
+                      <ion-card-title>Filter Centers By</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content>
+                      <ion-item>
+                        <ion-label>Material Type</ion-label>
+                        <ion-select [(ngModel)]="selectedMaterialType" (ionChange)="filterRecyclingCenters()">
+                          <ion-select-option value="plastic">Plastic</ion-select-option>
+                          <ion-select-option value="glass">Glass</ion-select-option>
+                          <ion-select-option value="metal">Metal</ion-select-option>
+                          <ion-select-option value="paper">Paper</ion-select-option>
+                          <ion-select-option value="electronics">Electronics</ion-select-option>
+                          <ion-select-option value="chemicals">Chemicals</ion-select-option>
+                          <ion-select-option value="oil">Oil</ion-select-option>
+                        </ion-select>
+                      </ion-item>
+                    </ion-card-content>
+                  </ion-card>
+                
+                  <!-- Display Recycling Centers -->
+                  <ion-card *ngFor="let center of filteredRecyclingCenters">
+                    <ion-card-header>
+                      <ion-card-title>{{ center.centerName }}</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content>
+                      <p><b>Type of Material:</b> {{ center.materialType }}</p>
+                      <p><b>Location:</b> {{ center.location }}</p>
+                      <p><b>Coordinates:</b> {{ center.coordinates }}</p>
+                      <p><b>Working Hours:</b> {{ center.workingHours }}</p>
+
+                      <ion-button expand="full" color="primary" (click)="navigateToLocation(center.coordinates,center.location)">
+                        <ion-icon name="navigate"></ion-icon> Navigate To navigateToLocation
+                      </ion-button>
+
+                      <ion-button expand="full" color="success" (click)="recycle(center)">
+                        <ion-icon name="recycle"></ion-icon> Request To Recycle
+                      </ion-button>
+                    </ion-card-content>
+                  </ion-card>
+
+                </div>
+
+                <div *ngSwitchCase="'recyclingrequests'" class="container">
+                  
+                  <ion-card>
+                    <ion-card-header>
+                      <ion-card-title>Recycling Requests</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content>
+                      
+                      <ion-card *ngFor="let request of userRecyclingRequests">
+                        <ion-card-header>
+                          <ion-card-title>{{ request.materialType }}</ion-card-title>
+                        </ion-card-header>
+                        <ion-card-content>
+                          <p><b>Location:</b> {{ request.location }}</p>
+                          <p><b>Coordinates:</b> {{ request.coordinates }}</p>
+                          <p><b>Date:</b> {{ request.date }}</p>
+                          <p><b>Status:</b> {{ request.status }}</p>
+                
+                          <ion-button expand="full" color="danger" (click)="deleteRecyclingRequest(request.id)">
+                            Delete Request
+                          </ion-button>
+                        </ion-card-content>
+                      </ion-card>
+                    </ion-card-content>
+                  </ion-card>
+
+                </div>
+
+                <div *ngSwitchCase="'sustainabilitytips'" class="container">
+                  <ion-card>
+                      <ion-card-header>
+                          <ion-card-title>sustainability tips</ion-card-title>
+                      </ion-card-header>
+                      <ion-card-content>
+                          <p><u><b>Here are some sustainability tips for recycling:</b></u></p>
+                          <ul>
+                              <li>Always clean and dry recyclables before placing them in the bin.</li>
+                              <li>Check local recycling rules for specific items.</li>
+                              <li>Avoid wish-cycling; only recycle items that are accepted.</li>
+                              <li>Keep recyclables loose, not in bags.</li>
+                              <li>for more information on cleaness and sustainability of an evironment, kindly
+                                  <a href="http://www.epa.gov/recycle/how-do-i-recycle-common-recyclables "> visit here</a>
+                              </li>
+                              
+                          </ul>
+                      </ion-card-content>
+                  </ion-card>
+              </div>
+
+                <div *ngSwitchCase="'guidelines'">`
+                  <ion-card *ngFor="let guideline of guidelines">
+                    <ion-card-header>
+                      <ion-card-title>{{ guideline.objectName }}</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content>
+                      <p><b>Preparation:</b> {{ guideline.preparation }}</p>
+                      <p><b>Sort:</b> {{ guideline.sort }}</p>
+                      <p><b>Dispose:</b> {{ guideline.dispose }}</p>
+                    </ion-card-content>
+                  </ion-card>
+                </div>
+                
+                <div *ngSwitchCase="'events'">
+                  <ion-card *ngFor="let event of events">
+                    <ion-card-header>
+                      <ion-card-title>{{ event.eventName }}</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content>
+                      <p><b>Description:</b> {{ event.description }}</p>
+                      <p><b>Location:</b> {{ event.location }}</p>
+                      <p><b>Date:</b> {{ event.date }}</p>
+                    </ion-card-content>
+                  </ion-card>
+                
+                </div>
+
+                <div *ngSwitchCase="'FeedBack'" class="container">
+                  <ion-card >
+                    <ion-card-header>
+                      <ion-card-title>Recommand/ Give Feedback</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content >
+                      <form [formGroup]="feedbackForm" >
+                       
+                        <ion-item>
+                          <ion-label position="floating">Message</ion-label>
+                          <ion-textarea formControlName="message"></ion-textarea>
+                        </ion-item>
+                        <ion-item *ngIf="feedbackForm.get('message')?.invalid && feedbackForm.get('message')?.touched">
+                          <ion-text color="danger">Message is required.</ion-text>
+                        </ion-item>
+              
+                        <ion-button expand="full" color="primary" (click)="sendFeedback()" [disabled]="feedbackForm.invalid">
+                          Send 
+                        </ion-button>
+                        <ion-button expand="full" color="medium" (click)="closeModal()">
+                          Cancel
+                        </ion-button>
+                      </form>
+                    </ion-card-content>
+                  </ion-card>
+                
+
+                  <!--see my feedback-->
+                  <div *ngIf="isActive == true">
+                  <ion-card>
+                    <ion-card-header>
+                      <ion-card-title>Your Feedback</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content>
+                      
+                      <ion-card *ngFor="let feedback of userFeedback">
+                        <ion-card-header>
+                          <ion-card-title>Message</ion-card-title>
+                        </ion-card-header>
+                        <ion-card-content>
+                          <p><b>Message:</b> {{ feedback.message }}</p>
+                          <p><b>Reply:</b> {{ feedback.reply }}</p>
+                
+                          <ion-button expand="full" color="danger" (click)="deleteFeedback(feedback.id)">
+                            Delete
+                          </ion-button>
+                        </ion-card-content>
+                      </ion-card>
+                   
+                    <ion-button expand="full" color="danger" (click)="closeDisplayEvents()">
+                      close display Feedback
+                    </ion-button>
+                    </ion-card-content>
+                  </ion-card>
+                 </div>
+                </div>
+
+                <div *ngSwitchCase="'profile'" >
+                  <!--Display and Edit User Details-->
+                  <ion-card>
+                    <ion-card-header>
+                      <ion-card-title>User Profile</ion-card-title>
+                    </ion-card-header>
+                    <ion-card-content class="profile">
+                      <form [formGroup]="profileForm" (ngSubmit)="updateUserProfile()" class="transparentform">
+                
+                          <ion-label position="floating">Username</ion-label>
+                          <ion-input type="text" formControlName="username">
+                          </ion-input>
+                      <div *ngIf="profileForm.get('username')?.invalid && profileForm.get('username')?.touched">
+                          <ion-text color="danger">username is required.</ion-text>
+                      </div>
+
+                      
+                          <ion-label position="floating">Email</ion-label>
+                          <ion-input type="email" formControlName="email"></ion-input>
+
+                      <div *ngIf="profileForm.get('email')?.invalid && profileForm.get('email')?.touched">
+                          <ion-text color="danger">email is required.</ion-text>
+                      </div>
+                      
+                          <ion-label position="floating">User Status</ion-label>
+                          <ion-input type="text" formControlName="userStatus" placeholder="approved/dissaproved">
+                          </ion-input>
+                      <div *ngIf="profileForm.get('userStatus')?.invalid && profileForm.get('userStatus')?.touched">
+                          <ion-text color="danger">userStatus is required.</ion-text>
+                      </div>
+                      
+                          <ion-label position="floating">Password</ion-label>
+                          <ion-input type="text" formControlName="password"> </ion-input>
+                      <div *ngIf="profileForm.get('password')?.invalid && profileForm.get('password')?.touched">
+                          <ion-text color="danger ">password is required.</ion-text>
+                      </div>
+                     
+                          <ion-button class="search-button" type="submit" (click)="updateUserProfile()" expand="full" [disabled]="profileForm.invalid" color="success">
+                              Save changes
+                          </ion-button>
+                          <ion-button (click)="fetchUserProfile()" expand="full">
+                              Display information
+                          </ion-button>
+                      
+                      </form>
+                    </ion-card-content>
+                   </ion-card>
+
+                     <!-- Recycling History -->
+                  <ion-card>
+                    <ion-button expand="full" style=" background: rgb(244, 71, 71);" (click)="fetchRecyclingHistory()">Display/close History</ion-button>
+                    <ion-card-header>
+                      <ion-toolbar>
+                      <ion-title>Recycling History</ion-title>
+                    </ion-toolbar>
+                    </ion-card-header>
+                    <ion-card-content >
+                      <div *ngIf="isActive == true">
+                        <ion-card *ngFor="let request of approvedRecyclingRequests" class="transparentform2">
+                          <ion-card-header>
+                            <ion-card-title>{{ request.materialType }}</ion-card-title>
+                          </ion-card-header>
+                          <ion-card-content>
+                             <p><b>Location:</b> {{ request.location }}</p>
+                             <p><b>Coordinates:</b> {{ request.coordinates }}</p>
+                             <p><b>Date:</b> {{ request.date }}</p>
+                           </ion-card-content>
+                        </ion-card>
+                      </div>
+                    </ion-card-content>
+                 </ion-card>
+
+                 </div>
+
+                 <div *ngSwitchCase="'frequentLocations'" class="container">
+              
+                      <ion-card *ngFor="let location of frequentLocations">
+                        <ion-card-header>
+                          <ion-card-title>{{location.name}}</ion-card-title>
+                        </ion-card-header>
+                        <ion-card-content>
+                          <p><b>Location:</b> {{ location.location}}</p>
+                          <p><b>Coordinates:</b> {{ location.coordinates }}</p>
+                          <p><b>Access Count:</b>{{ location.accessCount }}</p>
+                
+                          <ion-button expand="full" color="primary" (click)="navigateToLocation(location.coordinates, location.location)">
+                            Navigate
+                          </ion-button>
+                        </ion-card-content>
+                      </ion-card>
+                </div>
+
+            </ng-container>
+        </ion-content>
+    </ng-template>
+</ion-modal>
+</div>
+
+
+</ion-content>
+<ion-footer>
+<!--bottom navigation-->
+<ion-toolbar slot="bottom" class="buttomtool">
+  <ion-buttons>
+      <ion-button (click)="openModal('profile')">
+          <ion-icon name='person'></ion-icon><br>
+
+      </ion-button>
+
+      <ion-button (click)="openModal('recyclingrequests')">
+          <ion-icon name='pencil'></ion-icon>
+
+      </ion-button>
+
+      <ion-button (click)="openModal('events')">
+          <ion-icon name='calendar'></ion-icon>
+
+      </ion-button>
+
+      <ion-button (click)="openModal('guidelines')">
+          <ion-icon name='book'></ion-icon>
+
+      </ion-button>
+
+      <ion-button (click)="out()">
+          <ion-icon name='log-out'></ion-icon>
+
+      </ion-button>
+  </ion-buttons>
+</ion-toolbar>
+</ion-footer>

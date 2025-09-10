@@ -1,0 +1,35 @@
+ion-content {
+    display: block;
+    --background: url('/assets/login background.png') 0 0/100% 100% no-repeat;
+    align-items: center;
+    text-align: center;
+    .buttons {
+        margin-top: 95%;
+        .get-started {
+            font-size: 20px;
+            font-weight: bold;
+            color: rgb(245, 210, 12);
+            --background: rgb(43, 190, 216);
+            border-style: solid;
+            border-radius: 10px;
+            border-width: 2px;
+            border-color: rgb(238, 246, 247);
+            width: 90%;
+            height: 10%;
+            margin-top: 5px;
+        }
+        .signin {
+            font-size: 20px;
+            font-weight: bold;
+            color: rgb(245, 125, 12);
+            --background: rgb(84, 235, 84);
+            border-style: solid;
+            border-radius: 10px;
+            border-width: 2px;
+            border-color: rgb(238, 246, 247);
+            width: 90%;
+            height: 10%;
+            margin-top: 10px;
+        }
+    }
+}
